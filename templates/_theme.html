@@ -1,0 +1,106 @@
+<!-- SABIT monochrome glass theme (UID Checker look). Pure CSS override layer: no logic is touched. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="sabit-theme">
+:root{
+  --bg:#000;--card:rgba(255,255,255,.04);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.22);
+  --gold:#e8e8e8;--gold2:#9a9a9a;--green:#d6d6d6;--green2:#9a9a9a;--red:#bdbdbd;--cyan:#d6d6d6;--amber:#cfcfcf;
+  --violet:#bfbfbf;--pink:#e6e6e6;--blue:#d9d9d9;--blue2:#bdbdbd;--blue3:#e6e6e6;--bone:#fff;
+  --text:#fff;--dim:#b9b9b9;--muted:#7d7d7d;
+  --glass:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  --r:24px;
+}
+*{font-family:'Space Grotesk',Inter,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased}
+i.fa-solid,i.fa-regular,i.fa-brands,.fa-solid,.fa-regular,.fa-brands,[class^="fa-"],[class*=" fa-"]{font-family:"Font Awesome 6 Free","Font Awesome 6 Brands"!important}
+.fa-brands{font-family:"Font Awesome 6 Brands"!important}
+html,body{background:#000!important;background-image:none!important;color:#fff!important}
+::selection{background:#fff;color:#000}
+::-webkit-scrollbar-thumb{background:#444!important}
+
+/* floating grey spheres (same as the reference) */
+#sb-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#sb-orbs i{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),rgba(150,150,150,.28) 38%,rgba(40,40,40,.18) 66%,rgba(0,0,0,0) 72%);filter:blur(.4px);opacity:.55;animation:sbFloat 14s ease-in-out infinite}
+#sb-orbs i:nth-child(1){width:300px;height:300px;left:-130px;top:40px}
+#sb-orbs i:nth-child(2){width:250px;height:250px;right:-120px;top:38%;animation-delay:-5s}
+#sb-orbs i:nth-child(3){width:280px;height:280px;left:12%;bottom:-150px;animation-delay:-9s}
+@keyframes sbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){#sb-orbs i{animation:none}}
+#fx-dragon{display:none!important}
+.shell,.wrap,.layout,main,.topbar,.top,.nav{position:relative;z-index:1}
+
+/* top bar */
+.topbar,.top,.admin-nav{background:rgba(0,0,0,.72)!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+.admin-nav{border-radius:18px!important;border:1px solid rgba(255,255,255,.14)!important}
+.tb-brand,.brand h1,.tb-name,.lg-title,.brand-name{font-weight:700!important;letter-spacing:3px!important;text-transform:uppercase;color:#fff!important}
+.tb-brand span,.brand h1 span,.tb-name span{color:#8c8c8c!important}
+.tb-sub,.brand-sub,.lg-sub,.brand p{letter-spacing:3px!important;color:#8c8c8c!important;font-weight:600!important}
+.tb-logo,.tb-ic,.lg-ic,.logo,.logo-box,.tb-avatar,.gc-avatar,.squad-bot-ic{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:14px!important;color:#fff!important;box-shadow:none!important;overflow:hidden}
+.tb-avatar{border-radius:50%!important}
+.tb-logo img,.tb-ic img,.lg-ic img,.logo img,.logo-box img{filter:grayscale(1) contrast(1.05)}
+.tb-pill,.live-pill{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;border-radius:999px!important}
+.tb-pill i,.live-pill i{color:#cfcfcf!important}
+.tb-pill .dot,.live-pill i{background:#d6d6d6!important;box-shadow:0 0 8px #bbb!important}
+
+/* glass cards */
+.card,.guild-card,.buy-banner,.modal,.notice-modal,.tx-row,.squad-bot,.stat-box,.login-card,.panel,.premium-box,.avatar-menu,.toast,.cost-line,.row,.info,.empty-groups .box{
+  background:var(--glass)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:var(--r)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.5)!important;color:#fff!important;
+  -webkit-backdrop-filter:blur(16px)!important;backdrop-filter:blur(16px)!important}
+.row,.cost-line,.info,.tx-row,.squad-bot{border-radius:16px!important}
+.card-head,.gc-stats{border-color:rgba(255,255,255,.12)!important}
+.card-ic,.bb-ic,.panel-ic,.empty-groups .box{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.2)!important;color:#fff!important;border-radius:14px!important}
+.card-title,.bb-title,.gc-name,.premium-title{color:#fff!important;font-weight:700!important}
+.gc-id,.gc-meta,.gc-stat .l,.stat-box .lbl,.field label,.premium-copy,.premium-foot,.user-meta,.empty{color:#a6a6a6!important}
+.gc-stat .v,.stat-box .val,.gc-meta b,.row-code,.user-name,.user-cred{color:#fff!important}
+.gc-running{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.25)!important;color:#fff!important}
+.gc-running .d{background:#fff!important;box-shadow:0 0 8px #fff!important}
+.tx-ic.in,.tx-ic.out{background:rgba(255,255,255,.08)!important;color:#fff!important}
+.tx-amt.in,.tx-amt.out{color:#fff!important}
+.gh-badge{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+
+/* inputs */
+input,select,textarea,.field input,.field select,.field textarea,.lg-field input,.admin-search{
+  background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:18px!important;color:#fff!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#7a7a7a!important}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,255,255,.6)!important;box-shadow:0 0 0 3px rgba(255,255,255,.08)!important;outline:none}
+select option{background:#111;color:#fff}
+
+/* pill buttons: dark chrome with white ring, like CHECK INFO */
+.btn,.btn-gold,.btn-violet,.launch-btn,.btn-restart,.notice-btn,.lg-btn,.btn.primary,.btn-details,.btn-stop,.btn-squad,.btn-delete,.copy{
+  background:linear-gradient(180deg,#2a2a2a 0%,#0b0b0b 48%,#1c1c1c 100%)!important;color:#fff!important;
+  border:1.5px solid rgba(255,255,255,.75)!important;border-radius:999px!important;
+  font-weight:700!important;letter-spacing:1.6px!important;text-transform:uppercase;
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.28),0 10px 26px rgba(0,0,0,.55)!important;
+  transition:transform .18s,filter .18s,border-color .18s!important}
+.btn:hover,.btn-gold:hover,.launch-btn:hover:not(:disabled),.lg-btn:hover,.btn-restart:hover,.notice-btn:hover{filter:brightness(1.25);transform:translateY(-1px);border-color:#fff!important}
+.btn:disabled,.launch-btn:disabled{opacity:.5;filter:none}
+.launch-btn.insufficient{background:#161616!important;border-color:rgba(255,255,255,.3)!important;color:#9a9a9a!important}
+.btn-danger,.btn-delete{border-color:rgba(255,255,255,.4)!important;color:#d0d0d0!important}
+.btn.small,.copy,.btn-sm{letter-spacing:.8px!important}
+
+/* bottom nav */
+.nav{background:rgba(0,0,0,.8)!important;border:1px solid rgba(255,255,255,.18)!important;border-bottom:0!important;border-radius:24px 24px 0 0!important;box-shadow:0 -12px 36px rgba(0,0,0,.6)!important;-webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important}
+.nav-btn,.admin-nav a{color:#9a9a9a!important;font-weight:600!important}
+.nav-btn.active,.admin-nav a.active,.admin-nav a:hover{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:16px!important;text-shadow:none!important}
+.nav-btn i,.admin-nav i{color:inherit!important;filter:none!important}
+
+/* progress / loaders */
+.premium-orbit{border-color:rgba(255,255,255,.25)!important;color:#fff!important;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 68%)!important;box-shadow:none!important}
+.premium-orbit:before,.premium-orbit:after{border-top-color:#fff!important;border-right-color:rgba(255,255,255,.4)!important}
+.premium-progress i{background:linear-gradient(90deg,#555,#fff,#555)!important}
+.modal-bg,.notice-modal-bg,.rei-pop-bg,.overlay,#login-screen{background:rgba(0,0,0,.88)!important}
+
+/* login page hero look */
+body>.layout{min-height:100vh}
+.card .logo-row{flex-direction:column;text-align:center;gap:12px}
+.card .brand-name{font-size:30px!important;line-height:1.15!important}
+.logo-box{width:64px!important;height:64px!important;border-radius:20px!important}
+.field i,.lg-field i{color:#a0a0a0!important}
+
+/* floating support button */
+.tg-support{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.3)!important;color:#fff!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}
+.tg-support .cs-icon{filter:grayscale(1)}
+.tg-support .cs-icon::after{border-color:#fff!important}
+</style>
+<div id="sb-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
